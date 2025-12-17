@@ -1,0 +1,5 @@
+{
+  "name": "Gemini Greeting Card Generator",
+  "description": "Create custom greeting cards for birthdays, holidays, and more with AI-generated art and messaging tailored to the recipient's age and desired tone.",
+  "requestFramePermissions": []
+}
