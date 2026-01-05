@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { CardCategory, CardTone, CardOptions, FontStyle } from '../types';
 import { CATEGORIES, TONES, TEMPLATES, FONT_STYLES, ART_STYLES } from '../constants';
-import { Wand2, Loader2, Sparkles, Type, Baseline, Palette } from 'lucide-react';
+import { Wand2, Loader2, Sparkles, Type, Baseline, Palette, User, Calendar, Smile } from 'lucide-react';
 
 interface ControlsProps {
   options: CardOptions;
@@ -73,7 +73,10 @@ export const Controls: React.FC<ControlsProps> = ({
 
         {/* Category */}
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-stone-700">Occasion</label>
+          <div className="flex items-center gap-2 mb-1">
+            <Calendar className="w-4 h-4 text-stone-400" />
+            <label className="text-sm font-medium text-stone-700">Occasion</label>
+          </div>
           <select
             value={options.category}
             onChange={(e) => handleChange('category', e.target.value as CardCategory)}
@@ -89,7 +92,10 @@ export const Controls: React.FC<ControlsProps> = ({
 
         {/* Tone */}
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-stone-700">Tone</label>
+          <div className="flex items-center gap-2 mb-1">
+            <Smile className="w-4 h-4 text-stone-400" />
+            <label className="text-sm font-medium text-stone-700">Tone</label>
+          </div>
           <select
             value={options.tone}
             onChange={(e) => handleChange('tone', e.target.value as CardTone)}
@@ -122,6 +128,21 @@ export const Controls: React.FC<ControlsProps> = ({
           </select>
         </div>
 
+        {/* Recipient Name (Optional) */}
+        <div className="space-y-2">
+          <div className="flex items-center gap-2 mb-1">
+            <User className="w-4 h-4 text-stone-400" />
+            <label className="text-sm font-medium text-stone-700">Recipient Name (Optional)</label>
+          </div>
+          <input
+            type="text"
+            placeholder="e.g. Grandma, Sarah, Bob"
+            value={options.recipientName || ''}
+            onChange={(e) => handleChange('recipientName', e.target.value)}
+            className="w-full rounded-lg border-stone-200 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2.5 px-3 bg-stone-50"
+          />
+        </div>
+
         {/* Custom Text Section */}
         <div className="space-y-2">
           <div className="flex items-center gap-2 mb-1">
@@ -130,7 +151,7 @@ export const Controls: React.FC<ControlsProps> = ({
           </div>
           <input
             type="text"
-            placeholder="e.g. Happy 50th Birthday, Dave!"
+            placeholder="e.g. Happy 50th Birthday!"
             value={options.customText || ''}
             onChange={(e) => handleChange('customText', e.target.value)}
             className="w-full rounded-lg border-stone-200 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2.5 px-3 bg-stone-50"
@@ -161,9 +182,6 @@ export const Controls: React.FC<ControlsProps> = ({
               className="w-20 rounded-lg border-stone-200 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2 px-3 text-center bg-stone-50"
             />
           </div>
-          <p className="text-xs text-stone-500 mt-1">
-            Helps determine the art style (e.g. playful for kids, elegant for adults).
-          </p>
         </div>
 
         {/* Show Age Toggle */}
@@ -181,18 +199,6 @@ export const Controls: React.FC<ControlsProps> = ({
               }`}
             />
           </button>
-        </div>
-
-        {/* Recipient Name (Optional) */}
-        <div className="space-y-2">
-          <label className="block text-sm font-medium text-stone-700">Name (Optional)</label>
-          <input
-            type="text"
-            placeholder="e.g. Grandma, Sarah, Bob"
-            value={options.recipientName || ''}
-            onChange={(e) => handleChange('recipientName', e.target.value)}
-            className="w-full rounded-lg border-stone-200 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2.5 px-3 bg-stone-50"
-          />
         </div>
 
         {/* Theme & Style (Optional) */}
@@ -227,9 +233,6 @@ export const Controls: React.FC<ControlsProps> = ({
             }}
             className="w-full rounded-lg border-stone-200 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2.5 px-3 bg-stone-50 min-h-[80px] resize-y text-sm"
           />
-          <p className="text-xs text-stone-500">
-            Pick a style from the dropdown or describe your own unique vision.
-          </p>
         </div>
       </div>
 

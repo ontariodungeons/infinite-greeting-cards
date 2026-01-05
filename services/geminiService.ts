@@ -2,9 +2,10 @@
 import { GoogleGenAI } from "@google/genai";
 import { CardOptions } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
 export const generateCardImage = async (options: CardOptions): Promise<string> => {
+  // Initialize inside the function to avoid top-level issues and ensure fresh key usage
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+
   const { category, tone, age, showAge, recipientName, customPrompt, customText, fontStyle } = options;
 
   // Construct a detailed prompt for the image generation model
@@ -17,12 +18,12 @@ export const generateCardImage = async (options: CardOptions): Promise<string> =
 
   let nameContext = "";
   if (recipientName && recipientName.trim().length > 0) {
-    nameContext = `Include the name "${recipientName}" in the card design naturally, using a ${fontStyle} font style.`;
+    nameContext = `Personalize the card by including the recipient's name "${recipientName}" in the design. Integrate it naturally into the artwork's typography, using a ${fontStyle} font style.`;
   }
 
   let customTextContext = "";
   if (customText && customText.trim().length > 0) {
-    customTextContext = `EXPLICITLY include this exact text on the card front: "${customText}". Use a beautiful and legible ${fontStyle} font style for this text.`;
+    customTextContext = `EXPLICITLY include this exact text on the card front: "${customText}". Use a beautiful and legible ${fontStyle} font style for this text. ${recipientName ? `Ensure it coordinates well with the recipient's name "${recipientName}".` : ''}`;
   }
   
   const defaultStyle = tone === 'Serious' ? 'elegant, minimalist, and refined' : tone === 'Comedy' || tone === 'Sarcastic' ? 'cartoonish, quirky, or bold' : 'warm, inviting, and illustrative';
@@ -35,12 +36,12 @@ export const generateCardImage = async (options: CardOptions): Promise<string> =
     Font Style Theme: ${fontStyle}
     ${customPrompt ? `Additional User Request: ${customPrompt}` : ''}
     
-    CRITICAL PRINTING & LAYOUT INSTRUCTIONS:
-    - The design MUST be EDGE-TO-EDGE (full bleed). The artwork should occupy the ENTIRE canvas area.
-    - The base background must be pure WHITE (#FFFFFF), but the artistic elements (illustrations, borders, patterns) should extend to the very corners of the image.
-    - Do NOT include any 3D mockups, perspective views, table textures, shadows, frames, or environmental backgrounds.
-    - The output must be the flat 2D artwork only, filling the entire rectangular space.
-    - Ensure there are no white borders around the artwork unless it is an intentional part of the design.
+    LAYOUT INSTRUCTIONS:
+    - Aspect Ratio: 3:4 (Vertical Portrait).
+    - FULL BLEED: The artwork must cover 100% of the canvas from edge to edge.
+    - NO BORDERS: Do not include white borders or frames unless explicitly requested.
+    - FLAT DESIGN: Produce the raw 2D image file that would be sent to a printer. 
+    - NO MOCKUPS: Do not render the card sitting on a table, do not show paper texture perspective, do not show shadows cast by the card.
     
     Visual Instructions:
     - Create high-quality, professional greeting card art.
@@ -52,7 +53,6 @@ export const generateCardImage = async (options: CardOptions): Promise<string> =
     - Art Style: ${customPrompt ? `Blend the user's request with a style that is ${defaultStyle}.` : defaultStyle}
     - Unless specified by custom text, include short, legible greeting text on the card that fits the "${tone}" tone and "${category}" occasion. 
     - Ensure all text is spelled correctly, legible, and consistent with the ${fontStyle} style.
-    - Aspect Ratio: Vertical (Portrait).
   `;
 
   try {
@@ -64,6 +64,9 @@ export const generateCardImage = async (options: CardOptions): Promise<string> =
         ]
       },
       config: {
+        imageConfig: {
+          aspectRatio: "3:4"
+        }
       }
     });
 
