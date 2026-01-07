@@ -22,10 +22,17 @@ export enum FontStyle {
   SansSerif = 'Sans-Serif',
 }
 
+export enum Gender {
+  Neutral = 'Neutral',
+  Female = 'Female',
+  Male = 'Male',
+}
+
 export interface CardOptions {
   category: CardCategory;
   tone: CardTone;
   fontStyle: FontStyle;
+  gender: Gender;
   age: number;
   showAge: boolean;
   recipientName?: string;

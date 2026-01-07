@@ -1,5 +1,5 @@
 
-import { CardCategory, CardTone, CardOptions, FontStyle } from './types';
+import { CardCategory, CardTone, CardOptions, FontStyle, Gender } from './types';
 
 export const CATEGORIES = [
   { value: CardCategory.Birthday, label: 'Birthday' },
@@ -24,6 +24,12 @@ export const FONT_STYLES = [
   { value: FontStyle.SansSerif, label: 'Modern Sans-Serif' },
 ];
 
+export const GENDERS = [
+  { value: Gender.Neutral, label: 'Any / Neutral' },
+  { value: Gender.Female, label: 'Female' },
+  { value: Gender.Male, label: 'Male' },
+];
+
 export const ART_STYLES = [
   { label: 'Custom Style', value: '' },
   { label: 'Watercolor', value: 'soft watercolor painting with delicate brushstrokes and pastel colors' },
@@ -37,7 +43,7 @@ export const ART_STYLES = [
   { label: 'Pencil Sketch', value: 'hand-drawn pencil sketch with cross-hatching and graphite texture' },
 ];
 
-export const DEFAULT_AGE = 25;
+export const DEFAULT_AGE = 7;
 
 export interface CardTemplate {
   label: string;
@@ -55,6 +61,7 @@ export const TEMPLATES: CardTemplate[] = [
       fontStyle: FontStyle.Calligraphy,
       customPrompt: "Minimalist floral design with gold foil accents, cream background",
       showAge: false,
+      gender: Gender.Female,
     },
   },
   {
@@ -67,6 +74,7 @@ export const TEMPLATES: CardTemplate[] = [
       age: 7,
       showAge: true,
       customPrompt: "Cute cartoon T-Rex wearing a party hat, colorful confetti background",
+      gender: Gender.Neutral,
     },
   },
   {
@@ -78,6 +86,7 @@ export const TEMPLATES: CardTemplate[] = [
       fontStyle: FontStyle.Serif,
       customPrompt: "Snowy cabin in the woods, warm light from windows, classic painterly style",
       showAge: false,
+      gender: Gender.Neutral,
     },
   },
   {
@@ -89,6 +98,7 @@ export const TEMPLATES: CardTemplate[] = [
       fontStyle: FontStyle.Calligraphy,
       customPrompt: "Silver menorah with glowing candles on deep blue velvet background",
       showAge: false,
+      gender: Gender.Neutral,
     },
   },
   {
@@ -100,6 +110,7 @@ export const TEMPLATES: CardTemplate[] = [
       fontStyle: FontStyle.Handwriting,
       customPrompt: "Steaming bowl of chicken noodle soup, cozy illustration, pastel colors",
       showAge: false,
+      gender: Gender.Neutral,
     },
   },
   {
@@ -111,6 +122,7 @@ export const TEMPLATES: CardTemplate[] = [
       fontStyle: FontStyle.SansSerif,
       customPrompt: "Two cute cactus plants hugging, flat vector art style",
       showAge: false,
+      gender: Gender.Neutral,
     },
   },
 ];

@@ -1,10 +1,10 @@
 
 import React, { useState } from 'react';
-import { CardCategory, CardTone, CardOptions, GenerationStatus, FontStyle } from './types';
+import { CardCategory, CardTone, CardOptions, GenerationStatus, FontStyle, Gender } from './types';
 import { DEFAULT_AGE } from './constants';
 import { Controls } from './components/Controls';
 import { CardPreview } from './components/CardPreview';
-import { generateCardImage } from './services/geminiService';
+import { generateCardImage, generateCardMessage } from './services/geminiService';
 import { Sparkles } from 'lucide-react';
 
 const App: React.FC = () => {
@@ -12,6 +12,7 @@ const App: React.FC = () => {
     category: CardCategory.Birthday,
     tone: CardTone.Sweet,
     fontStyle: FontStyle.Handwriting,
+    gender: Gender.Neutral,
     age: DEFAULT_AGE,
     showAge: true,
     recipientName: '',
@@ -21,21 +22,32 @@ const App: React.FC = () => {
 
   const [status, setStatus] = useState<GenerationStatus>('idle');
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [promptUsed, setPromptUsed] = useState<string | null>(null);
+  const [insideText, setInsideText] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const handleGenerate = async () => {
     setStatus('generating');
     setError(null);
     setImageUrl(null);
+    setPromptUsed(null);
+    setInsideText(null);
 
     try {
-      const generatedImage = await generateCardImage(options);
-      setImageUrl(generatedImage);
+      // Generate both image and text in parallel
+      const [generatedCard, generatedMessage] = await Promise.all([
+        generateCardImage(options),
+        generateCardMessage(options)
+      ]);
+      
+      setImageUrl(generatedCard.imageUrl);
+      setPromptUsed(generatedCard.promptUsed);
+      setInsideText(generatedMessage);
       setStatus('success');
     } catch (err: any) {
       console.error(err);
       setStatus('error');
-      setError(err.message || 'Failed to generate image. Please check your connection and API key.');
+      setError(err.message || 'Failed to generate card. Please check your connection and API key.');
     }
   };
 
@@ -53,7 +65,7 @@ const App: React.FC = () => {
             </h1>
           </div>
           <div className="text-xs font-medium bg-brand-50 text-brand-700 px-3 py-1 rounded-full border border-brand-100">
-             Powered by Gemini 2.5 Flash Image
+             Powered by Gemini 2.5 Flash Image & 3.0 Flash
           </div>
         </div>
       </header>
@@ -77,6 +89,8 @@ const App: React.FC = () => {
             <CardPreview
               status={status}
               imageUrl={imageUrl}
+              promptUsed={promptUsed}
+              insideText={insideText}
               error={error}
             />
           </div>

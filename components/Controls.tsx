@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
-import { CardCategory, CardTone, CardOptions, FontStyle } from '../types';
-import { CATEGORIES, TONES, TEMPLATES, FONT_STYLES, ART_STYLES } from '../constants';
+import { CardCategory, CardTone, CardOptions, FontStyle, Gender } from '../types';
+import { CATEGORIES, TONES, TEMPLATES, FONT_STYLES, ART_STYLES, GENDERS } from '../constants';
 import { Wand2, Loader2, Sparkles, Type, Baseline, Palette, User, Calendar, Smile } from 'lucide-react';
 
 interface ControlsProps {
@@ -132,33 +132,30 @@ export const Controls: React.FC<ControlsProps> = ({
         <div className="space-y-2">
           <div className="flex items-center gap-2 mb-1">
             <User className="w-4 h-4 text-stone-400" />
-            <label className="text-sm font-medium text-stone-700">Recipient Name (Optional)</label>
+            <label className="text-sm font-medium text-stone-700">Recipient</label>
+          </div>
+          <div className="flex gap-2 mb-2">
+              {GENDERS.map(g => (
+                <button
+                  key={g.value}
+                  onClick={() => handleChange('gender', g.value)}
+                  className={`flex-1 py-1.5 px-2 text-xs font-medium rounded-md border transition-all ${
+                    options.gender === g.value
+                      ? 'bg-brand-50 border-brand-500 text-brand-700 shadow-sm' 
+                      : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50'
+                  }`}
+                >
+                  {g.label}
+                </button>
+              ))}
           </div>
           <input
             type="text"
-            placeholder="e.g. Grandma, Sarah, Bob"
+            placeholder="Name (e.g. Grandma, Sarah, Bob)"
             value={options.recipientName || ''}
             onChange={(e) => handleChange('recipientName', e.target.value)}
             className="w-full rounded-lg border-stone-200 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2.5 px-3 bg-stone-50"
           />
-        </div>
-
-        {/* Custom Text Section */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 mb-1">
-            <Type className="w-4 h-4 text-stone-400" />
-            <label className="text-sm font-medium text-stone-700">Message on Card</label>
-          </div>
-          <input
-            type="text"
-            placeholder="e.g. Happy 50th Birthday!"
-            value={options.customText || ''}
-            onChange={(e) => handleChange('customText', e.target.value)}
-            className="w-full rounded-lg border-stone-200 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2.5 px-3 bg-stone-50"
-          />
-          <p className="text-xs text-stone-500">
-            This exact text will be written on the card front.
-          </p>
         </div>
 
         {/* Age */}
@@ -199,6 +196,24 @@ export const Controls: React.FC<ControlsProps> = ({
               }`}
             />
           </button>
+        </div>
+
+        {/* Custom Text Section */}
+        <div className="space-y-2">
+          <div className="flex items-center gap-2 mb-1">
+            <Type className="w-4 h-4 text-stone-400" />
+            <label className="text-sm font-medium text-stone-700">Message on Card</label>
+          </div>
+          <input
+            type="text"
+            placeholder="e.g. Happy 50th Birthday!"
+            value={options.customText || ''}
+            onChange={(e) => handleChange('customText', e.target.value)}
+            className="w-full rounded-lg border-stone-200 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2.5 px-3 bg-stone-50"
+          />
+          <p className="text-xs text-stone-500">
+            This exact text will be written on the card front.
+          </p>
         </div>
 
         {/* Theme & Style (Optional) */}
